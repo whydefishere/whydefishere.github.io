@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aman Nasim Khan | Security Researcher &amp; Bug Bounty Hunter</title>
+<meta name="description" content="Aman Nasim Khan: B.Tech CSE student and security researcher. Web app and API security, bug bounty, VAPT, OSINT, digital forensics and IoT. Open to cybersecurity internships.">
+<meta name="theme-color" content="#070b09">
+<meta name="author" content="Aman Nasim Khan">
+<link rel="canonical" href="https://whydefishere.github.io/">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aman Nasim Khan">
+<meta property="og:title" content="Aman Nasim Khan | Security Researcher">
+<meta property="og:description" content="Web app and API security, bug bounty, VAPT, OSINT and IoT. Open to cybersecurity internships.">
+<meta property="og:url" content="https://whydefishere.github.io/">
+<meta property="og:image" content="https://whydefishere.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@0xPenguin0">
+<meta name="twitter:image" content="https://whydefishere.github.io/og-image.png">
+<link rel="preload" href="/fonts/FiraCode-Latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Fira Code";font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/FiraCode-LatinExt.woff2) format("woff2");unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Fira Code";font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/FiraCode-Latin.woff2) format("woff2");unicode-range:U+00??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--bg:#070b09;--bg2:#0c130f;--card:#0d1511;--line:rgba(120,255,170,.14);--fg:#d7efe0;--mute:#8aa595;--acc:#39ff88;--acc2:#22d3ee;--warn:#ffbd2e;--r:14px;--mono:"Fira Code",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--fg);font-family:var(--mono);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 500px at 85% -5%,rgba(57,255,136,.10),transparent 60%),radial-gradient(700px 450px at -5% 35%,rgba(34,211,238,.07),transparent 60%),linear-gradient(var(--line) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/48px 48px;-webkit-mask-image:linear-gradient(#000 0,transparent 85%);mask-image:linear-gradient(#000 0,transparent 85%);opacity:.9}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--acc);color:#000;padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(7,11,9,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{color:var(--fg);font-weight:700}
+.logo b{color:var(--acc)}
+.links{display:flex;gap:4px;list-style:none}
+.links a{color:var(--mute);padding:8px 12px;border-radius:8px;font-size:14px;display:block}
+.links a:hover,.links a.on{color:var(--acc);background:rgba(57,255,136,.08);text-decoration:none}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--acc);font:inherit;padding:6px 12px;border-radius:8px;cursor:pointer}
+/* hero */
+.hero{padding:72px 0 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:rgba(57,255,136,.06);padding:6px 14px;border-radius:99px;font-size:13px;color:var(--fg)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 rgba(57,255,136,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(57,255,136,0)}100%{box-shadow:0 0 0 0 rgba(57,255,136,0)}}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.1;margin:22px 0 14px;letter-spacing:-.02em}
+h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{color:var(--acc2);font-size:1.05rem;min-height:1.7em}
+.caret{display:inline-block;width:.55em;height:1.1em;background:var(--acc);vertical-align:text-bottom;margin-left:3px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.lead{color:var(--mute);margin:18px 0 28px;max-width:52ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font:inherit;font-weight:600;border:1px solid var(--line);color:var(--fg);background:var(--card);cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
+.btn:hover{text-decoration:none;transform:translateY(-2px);border-color:var(--acc)}
+.btn.p{background:var(--acc);color:#04120a;border-color:var(--acc);box-shadow:0 8px 30px -8px rgba(57,255,136,.55)}
+/* terminal */
+.win{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 30px 60px -30px #000,0 0 0 1px rgba(255,255,255,.02) inset;overflow:hidden}
+.bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+.bar i{width:11px;height:11px;border-radius:50%;background:#ff5f56}.bar i:nth-child(2){background:var(--warn)}.bar i:nth-child(3){background:#27c93f}
+.bar span{margin-left:auto;margin-right:auto;color:var(--mute);font-size:12px}
+.tbody{padding:16px 18px;font-size:13.5px;height:300px;overflow-y:auto;cursor:text;scrollbar-width:thin}
+.tbody p{white-space:pre-wrap;word-break:break-word}
+.c{color:var(--acc)}.m{color:var(--mute)}.y{color:var(--warn)}.b{color:var(--acc2)}
+.tin{display:flex;gap:8px;margin-top:4px}
+.tin input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:inherit}
+/* sections */
+section{padding:72px 0 8px}
+.sh{display:flex;align-items:center;gap:14px;margin-bottom:34px}
+.sh h2{font-size:1.5rem;letter-spacing:-.01em}
+.sh h2::before{content:"# ";color:var(--acc)}
+.sh::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.stat b{display:block;font-size:1.6rem;color:var(--acc);line-height:1.2}
+.stat span{color:var(--mute);font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.about p{color:var(--mute);margin-bottom:14px}
+.about p strong{color:var(--fg)}
+.skills h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--mute);margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.chips span{border:1px solid var(--line);background:rgba(57,255,136,.05);padding:3px 11px;border-radius:99px;font-size:12.5px;transition:.15s}
+.chips span:hover{border-color:var(--acc);color:var(--acc)}
+/* timeline */
+.tl{position:relative;padding-left:28px}
+.tl::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.job{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-bottom:18px}
+.job::before{content:"";position:absolute;left:-28px;top:28px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.job h3{font-size:1.1rem}
+.meta{color:var(--acc2);font-size:13px;margin:2px 0 12px}
+.job ul{margin-left:18px;color:var(--mute)}
+.job li{margin-bottom:6px}.job li::marker{color:var(--acc)}
+/* projects */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);border-color:rgba(57,255,136,.5);box-shadow:0 20px 40px -24px rgba(57,255,136,.35)}
+.card h3{font-size:1.05rem;margin-bottom:4px}
+.card .meta{margin-bottom:12px}
+.card p{color:var(--mute);font-size:14px;flex:1;margin-bottom:16px}
+.tag{display:inline-block;border:1px solid var(--line);color:var(--acc);font-size:11.5px;padding:1px 9px;border-radius:99px;margin:0 6px 6px 0}
+.badge{align-self:flex-start;background:rgba(255,189,46,.1);border:1px solid rgba(255,189,46,.4);color:var(--warn);font-size:12px;padding:2px 10px;border-radius:99px;margin-bottom:12px}
+/* certs/contact */
+.certs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;list-style:none}
+.certs li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.certs em{color:var(--mute);font-style:normal;font-size:13px}
+.contact{background:linear-gradient(135deg,rgba(57,255,136,.09),rgba(34,211,238,.06));border:1px solid var(--line);border-radius:20px;padding:44px 28px;text-align:center}
+.contact h3{font-size:1.6rem;margin-bottom:10px}
+.contact p{color:var(--mute);max-width:52ch;margin:0 auto 24px}
+.contact .btns{justify-content:center}
+footer{padding:48px 0 40px;text-align:center;color:var(--mute);font-size:13px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+@media(max-width:820px){
+ .hero{grid-template-columns:1fr;padding-top:44px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .grid2,.cards,.certs{grid-template-columns:1fr}
+ .burger{display:block}
+ .links{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;background:var(--bg2);border-bottom:1px solid var(--line);padding:10px 16px}
+ .links.open{display:flex}
+ .tbody{height:240px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+@media print{.nav,.win,body::before{display:none}.rv{opacity:1;transform:none}body{background:#fff;color:#000}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Aman Nasim Khan","url":"https://whydefishere.github.io/","jobTitle":"Security Researcher","email":"mailto:amannasimkhann@gmail.com","alumniOf":{"@type":"CollegeOrUniversity","name":"Samrat Ashok Rajkiya Engineering College"},"address":{"@type":"PostalAddress","addressRegion":"Uttar Pradesh","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/in/aman-nasim-khan/","https://x.com/0xPenguin0"],"knowsAbout":["Web application security","Bug bounty","VAPT","OSINT","Digital forensics","IoT"]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+ <a class="logo" href="#top" aria-label="Home">aman<b>@</b>portfolio:~$</a>
+ <button class="burger" aria-expanded="false" aria-controls="links">Menu</button>
+ <ul class="links" id="links">
+  <li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#certs">Certs</a></li><li><a href="#contact">Contact</a></li>
+ </ul>
+</div></header>
+<main id="main"><div class="wrap">
+<div id="top" class="hero">
+ <div>
+  <span class="pill"><i class="dot"></i>Open to cybersecurity internships</span>
+  <h1>Hi, I'm <span>Aman Nasim Khan</span></h1>
+  <p class="role" aria-live="off"><span id="role">Security researcher</span><i class="caret"></i></p>
+  <p class="lead">CSE undergrad. I find and responsibly report vulnerabilities in web apps and APIs, build security automation, and prototype IoT hardware.</p>
+  <div class="btns">
+   <a class="btn p" href="/Aman-Nasim-Khan-Resume.pdf" download>Download resume</a>
+   <a class="btn" href="#contact">Get in touch</a>
+   <a class="btn" href="#projects">View projects</a>
+  </div>
+ </div>
+ <div class="win" aria-label="Interactive terminal">
+  <div class="bar"><i></i><i></i><i></i><span>aman@portfolio: ~</span></div>
+  <div class="tbody" id="tb"><p class="m">Type <span class="c">help</span> and press Enter.</p><div class="tin"><span class="c">$</span><input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command" placeholder="try: help"></div></div>
+ </div>
+</div>
+<div class="stats rv">
+ <div class="stat"><b>2028</b><span>B.Tech CSE, SAREC</span></div>
+ <div class="stat"><b>2+ yrs</b><span>Bug bounty and web security</span></div>
+ <div class="stat"><b>4</b><span>Projects shipped</span></div>
+ <div class="stat"><b>1st</b><span>Internal SIH 2025, 2nd-year teams</span></div>
+</div>
+
+<section id="about"><div class="sh"><h2>About</h2></div>
+ <div class="grid2">
+  <div class="about rv">
+   <p>I am a third-year B.Tech Computer Science student at <strong>Samrat Ashok Rajkiya Engineering College (SAREC)</strong>, UP, graduating in 2028.</p>
+   <p>I work on <strong>web application and API security</strong>. Alongside classes I take part in public bug bounty and responsible disclosure programs on Bugcrowd and HackerOne, and I write reports with a proof of concept, impact and a fix recommendation.</p>
+   <p>I also like digital forensics, OSINT, RF security and building small IoT devices.</p>
+  </div>
+  <div class="skills rv">
+   <h3>Security</h3><div class="chips"><span>Web app security</span><span>VAPT</span><span>Penetration testing</span><span>Vulnerability assessment</span><span>Network security</span><span>Digital forensics</span><span>Threat intelligence</span><span>OSINT</span></div>
+   <h3>Tools</h3><div class="chips"><span>Burp Suite</span><span>Nmap</span><span>Nuclei</span><span>Nikto</span><span>Wappalyzer</span><span>Wireshark</span><span>Aircrack-ng</span><span>Metasploit</span><span>Kali Linux</span></div>
+   <h3>Code and platforms</h3><div class="chips"><span>Python</span><span>C/C++</span><span>JavaScript</span><span>SQL</span><span>Flask</span><span>REST APIs</span><span>Linux</span><span>AWS</span><span>Git/GitHub</span><span>IoT</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="experience"><div class="sh"><h2>Experience</h2></div>
+ <div class="tl">
+  <article class="job rv">
+   <h3>Cyber Security Intern, Amroha Police</h3>
+   <div class="meta">June 2026 &middot; Amroha, UP &middot; On-site &middot; APCSIP-2026</div>
+   <ul>
+    <li>Completed a cyber security internship covering mobile forensics, malware analysis, OSINT, OPSEC and threat intelligence.</li>
+    <li>Built the Intelligent Attack Discovery Platform, a security automation project in the VAPT domain.</li>
+    <li>Assisted with vulnerability assessment, cybersecurity research and case studies of real cyber fraud investigations.</li>
+   </ul>
+  </article>
+  <article class="job rv">
+   <h3>Security Researcher, Independent</h3>
+   <div class="meta">2024 &ndash; Present &middot; Remote &middot; Bug bounty and responsible disclosure</div>
+   <ul>
+    <li>Web application and API security testing on public Bugcrowd and HackerOne programs.</li>
+    <li>Responsibly reported vulnerabilities to major companies, with proof of concept, impact assessment and remediation advice.</li>
+    <li>Specific reports are private under program rules, so none are listed here.</li>
+   </ul>
+  </article>
+ </div>
+</section>
+
+<section id="projects"><div class="sh"><h2>Projects</h2></div>
+ <div class="cards">
+  <article class="card rv">
+   <h3>Intelligent Attack Discovery Platform</h3><div class="meta">Jun 2026 &middot; Amroha Police internship</div>
+   <p>An attack surface intelligence platform. It automates asset discovery, DNS and subdomain enumeration, service and port fingerprinting, HTTP security analysis and technology identification, then turns the results into structured reports for defensive assessments.</p>
+   <div><span class="tag">Recon</span><span class="tag">VAPT</span><span class="tag">Automation</span></div>
+  </article>
+  <article class="card rv">
+   <h3>DefScan: Web Vulnerability Scanner</h3><div class="meta">Jan 2025 &middot; Semester mini project</div>
+   <p>Runs recon and checks HTTP security headers, SSL/TLS configuration, cookies, exposed ports and vulnerable web technologies, then generates PDF reports with remediation steps.</p>
+   <div><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Nmap</span><span class="tag">Nuclei</span><span class="tag">Nikto</span><span class="tag">SQL</span></div>
+  </article>
+  <article class="card rv">
+   <span class="badge">SIH 2025: 1st among 2nd-year teams, 3rd overall</span>
+   <h3>AI-Powered IoT Microplastic Detection</h3><div class="meta">Sep 2025 &middot; Team lead</div>
+   <p>A low-cost IoT device that detects microplastics in water with a 650 nm laser and a BPW34 photodiode, with GPS, a flow sensor, a cloud dashboard and ML-assisted classification. Won in the internal Smart India Hackathon 2025 at SAREC.</p>
+   <div><span class="tag">ESP32-S3</span><span class="tag">C/C++</span><span class="tag">ML</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MongoDB</span><span class="tag">AWS</span></div>
+  </article>
+  <article class="card rv">
+   <h3>IoT-Based ECG Monitoring System</h3><div class="meta">Sep 2024 &ndash; Jun 2025 &middot; College incubation center</div>
+   <p>A prototype that captures ECG signals and sends them wirelessly for remote monitoring. Built in first year.</p>
+   <div><span class="tag">AD8232</span><span class="tag">Arduino</span><span class="tag">ESP32</span></div>
+  </article>
+ </div>
+</section>
+
+<section id="certs"><div class="sh"><h2>Certifications</h2></div>
+ <ul class="certs rv">
+  <li>Introduction to Cybersecurity <em>Cisco &middot; Oct 2025</em></li>
+  <li>Digital Forensics <em>Udemy &middot; Jan 2025</em></li>
+  <li>Network Hacking <em>Udemy &middot; Jan 2025</em></li>
+  <li>Web Application Security Testing <em>Udemy &middot; Nov 2023</em></li>
+ </ul>
+</section>
+
+<section id="contact"><div class="sh"><h2>Contact</h2></div>
+ <div class="contact rv">
+  <h3>Let's work together</h3>
+  <p>I am open to cybersecurity internships, remote, hybrid or on-site. Based in Uttar Pradesh, India.</p>
+  <div class="btns">
+   <a class="btn p" href="mailto:amannasimkhann@gmail.com">amannasimkhann@gmail.com</a>
+   <a class="btn" href="https://www.linkedin.com/in/aman-nasim-khan/" rel="me noopener" target="_blank">LinkedIn</a>
+   <a class="btn" href="https://x.com/0xPenguin0" rel="me noopener" target="_blank">X @0xPenguin0</a>
+  </div>
+ </div>
+</section>
+</div></main>
+<footer><div class="wrap">&copy; 2026 Aman Nasim Khan &middot; <a href="#top">Back to top &uarr;</a></div></footer>
+<script>
+(function(){
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* role typer */
+var roles=["Security researcher","Bug bounty hunter","Web app and API tester","VAPT and OSINT","IoT builder"],r=document.getElementById('role');
+if(!rm){var i=0,j=0,del=false;(function t(){var w=roles[i];r.textContent=w.slice(0,j);if(!del&&j<w.length){j++;setTimeout(t,70)}else if(!del){del=true;setTimeout(t,1400)}else if(j>0){j--;setTimeout(t,35)}else{del=false;i=(i+1)%roles.length;setTimeout(t,300)}})()}
+/* mobile menu */
+var b=document.querySelector('.burger'),l=document.getElementById('links');
+b.addEventListener('click',function(){var o=l.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+l.addEventListener('click',function(e){if(e.target.tagName==='A'){l.classList.remove('open');b.setAttribute('aria-expanded',false)}});
+/* reveal + active link */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(n){io.observe(n)});
+var links=[].slice.call(l.querySelectorAll('a')),so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(function(s){so.observe(s)});
+/* terminal */
+var tb=document.getElementById('tb'),ti=document.getElementById('ti'),row=tb.querySelector('.tin'),hist=[],hp=0;
+var out={
+help:"Commands: about, skills, experience, projects, certs, contact, resume, whoami, clear",
+whoami:"aman-nasim-khan\nB.Tech CSE (2028) | Security researcher | Open to internships",
+about:"3rd-year CSE at SAREC. Web app and API security, bug bounty on Bugcrowd and HackerOne, OSINT, forensics and IoT.",
+skills:"Security: web app, VAPT, OSINT, forensics\nTools: Burp, Nmap, Nuclei, Nikto, Wireshark, Metasploit\nCode: Python, C/C++, JS, SQL, Flask",
+experience:"Cyber Security Intern, Amroha Police (Jun 2026)\nSecurity Researcher, Independent (2024-present)",
+projects:"1. Intelligent Attack Discovery Platform\n2. DefScan web vulnerability scanner\n3. IoT microplastic detection (SIH 2025)\n4. IoT ECG monitor",
+certs:"Cisco Intro to Cybersecurity (2025)\nUdemy: Digital Forensics, Network Hacking, Web App Security Testing",
+contact:"Email: amannasimkhann@gmail.com\nLinkedIn: linkedin.com/in/aman-nasim-khan\nX: @0xPenguin0",
+resume:"Downloading resume..."
+};
+function put(h,cls){var p=document.createElement('p');if(cls)p.className=cls;p.textContent=h;tb.insertBefore(p,row);return p}
+ti.addEventListener('keydown',function(e){
+ if(e.key==='ArrowUp'&&hist.length){hp=Math.max(0,hp-1);ti.value=hist[hp];e.preventDefault();return}
+ if(e.key==='ArrowDown'){hp=Math.min(hist.length,hp+1);ti.value=hist[hp]||'';return}
+ if(e.key!=='Enter')return;
+ var v=ti.value.trim().toLowerCase();ti.value='';if(!v)return;hist.push(v);hp=hist.length;
+ var p=put('$ '+v,'c');
+ if(v==='clear'){[].slice.call(tb.querySelectorAll('p')).forEach(function(n){n.remove()});return}
+ if(out[v]){put(out[v]);if(v==='resume'){var a=document.createElement('a');a.href='/Aman-Nasim-Khan-Resume.pdf';a.download='';document.body.appendChild(a);a.click();a.remove()}}
+ else if(v==='sudo'||v.indexOf('sudo ')===0)put("nice try. This incident will be reported.",'y');
+ else put('command not found: '+v+'. Type help.','y');
+ tb.scrollTop=tb.scrollHeight;
+});
+tb.addEventListener('click',function(){ti.focus({preventScroll:true})});
+})();
+</script>
+</body>
+</html>
