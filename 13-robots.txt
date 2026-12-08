@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://whydefishere.github.io/sitemap.xml
