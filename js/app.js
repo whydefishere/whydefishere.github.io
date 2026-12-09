@@ -1,5 +1,28 @@
 
 (function(){
+  var TH={
+    green:{bg:'#0b0f0b',fg:'#b6f2b6',ac:'#39ff14',rgb:'11,15,11'},
+    amber:{bg:'#120d04',fg:'#ffd9a0',ac:'#ffb000',rgb:'18,13,4'},
+    red:{bg:'#120606',fg:'#ffb3b3',ac:'#ff2a2a',rgb:'18,6,6'},
+    cyan:{bg:'#04101a',fg:'#b3e9ff',ac:'#00e5ff',rgb:'4,16,26'},
+    purple:{bg:'#0e0716',fg:'#e0c8ff',ac:'#b86bff',rgb:'14,7,22'}
+  };
+  window.__themes=TH;
+  window.__applyTheme=function(n){
+    var t=TH[n];if(!t)return false;
+    var r=document.documentElement.style;
+    r.setProperty('--background',t.bg);r.setProperty('--foreground',t.fg);r.setProperty('--accent',t.ac);
+    window.__theme={accent:t.ac,bg:t.rgb,name:n};
+    try{localStorage.setItem('theme',n);}catch(e){}
+    return true;
+  };
+  var saved='green';try{saved=localStorage.getItem('theme')||'green';}catch(e){}
+  if(!TH[saved])saved='green';
+  window.__theme={accent:TH[saved].ac,bg:TH[saved].rgb,name:saved};
+  if(saved!=='green')window.__applyTheme(saved);
+})();
+
+(function(){
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   function start(){
     var c=document.createElement('canvas');c.id='rain';c.setAttribute('aria-hidden','true');document.body.prepend(c);
@@ -10,8 +33,8 @@
     function draw(t){
       raf=run?requestAnimationFrame(draw):0;
       if(t-last<(small?90:60))return;last=t;
-      x.fillStyle='rgba(11,15,11,0.12)';x.fillRect(0,0,c.width,c.height);
-      x.fillStyle='#39ff14';
+      var T=window.__theme||{};x.fillStyle='rgba('+(T.bg||'11,15,11')+',0.12)';x.fillRect(0,0,c.width,c.height);
+      x.fillStyle=T.accent||'#39ff14';
       for(var i=0;i<cols;i++){
         x.fillText(chars[Math.floor(Math.random()*chars.length)],i*fs,drops[i]*fs);
         if(drops[i]*fs>c.height&&Math.random()>0.975)drops[i]=0;
@@ -89,7 +112,7 @@
     var out=host.querySelector('.term-out'),inp=host.querySelector('.term-in');
     var hist=[],hi=0;
     var C={
-      help:['Commands: about, experience, projects, skills, certs, contact, social, resume, whoami, ls, clear, help'],
+      help:['Commands: about, experience, projects, skills, certs, contact, social, resume, whoami, ls, clear, help','Extras : theme <green|amber|red|cyan|purple>, hack (mini game)'],
       whoami:['aman-nasim-khan','CSE undergrad. Security researcher.'],
       about:['B.Tech CSE student at SAREC, UP (graduating 2028).','Web app and API security, bug bounty on Bugcrowd and HackerOne,','security automation, digital forensics, OSINT and IoT.','Open to cybersecurity internships: remote, hybrid or on-site.'],
       experience:['[Jun 2026] Cyber Security Intern, Amroha Police (APCSIP-2026)','   mobile forensics, malware analysis, OSINT, OPSEC, threat intel','[ongoing] Security Researcher, independent','   web app and API testing on public bug bounty programs'],
@@ -105,10 +128,35 @@
       lines.forEach(function(l){var d=document.createElement('div');d.className='term-row'+(cls?' '+cls:'');d.textContent=l;out.appendChild(d);});
       if(!noscroll)inp.scrollIntoView({block:'nearest'});
     }
+    var G=null;
+    var WORDS=['FIREWALL','PAYLOADS','EXPLOITS','BACKDOOR','KEYSTORE','SANDBOX1','ROOTKITS','PHISHING','SHELLCODE','OVERFLOW','TOKENIZE','PROTOCOL','ENCRYPTS','DATABASE','PASSWORD','NETWORKS','MALWARES','INJECTED','SPOOFING','SNIFFING'];
+    function like(a,b){var n=0;for(var i=0;i<a.length&&i<b.length;i++)if(a[i]===b[i])n++;return n;}
+    function startGame(){
+      var pool=WORDS.filter(function(w){return w.length===8;});
+      var list=[];
+      while(list.length<7&&pool.length){list.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);}
+      G={words:list,pw:list[Math.floor(Math.random()*list.length)],tries:4};
+      print(['== HACK THE MAINFRAME ==','Find the admin password. 4 attempts.','Each wrong guess shows how many letters are in the right spot.','Type one of the words below. "quit" to give up.','']);
+      var row='';list.forEach(function(w,i){row+=w+'   ';if(i%3===2){print([row]);row='';}});
+      if(row)print([row]);
+    }
+    function guess(cmd){
+      if(cmd==='quit'||cmd==='exit'){print(['connection closed. the password was '+G.pw+'.']);G=null;return;}
+      var w=cmd.toUpperCase();
+      if(G.words.indexOf(w)<0){print(['not in the list. pick one of the words shown.']);return;}
+      if(w===G.pw){print(['ACCESS GRANTED.','flag{hello_recruiter}','type "hack" to play again, or email me instead :)']);G=null;return;}
+      G.tries--;
+      if(G.tries<=0){print(['ACCESS DENIED. locked out. the password was '+G.pw+'.','type "hack" to try again.']);G=null;return;}
+      print([w+' : '+like(w,G.pw)+'/8 correct. '+G.tries+' attempt'+(G.tries>1?'s':'')+' left.']);
+    }
     function run(raw){
       var cmd=raw.trim().toLowerCase();
       print(['visitor@aman:~$ '+raw],'term-cmd');
       if(!cmd)return;
+      if(G&&cmd!=='clear'){guess(cmd);return;}
+      if(cmd==='hack'||cmd==='play'){startGame();return;}
+      if(cmd==='theme'||cmd==='themes'){print(['current: '+window.__theme.name,'usage: theme <'+Object.keys(window.__themes).join('|')+'>']);return;}
+      if(cmd.indexOf('theme ')===0){var tn=cmd.slice(6).trim();if(window.__applyTheme(tn))print(['theme set: '+tn]);else print(['unknown theme. options: '+Object.keys(window.__themes).join(', ')]);return;}
       if(cmd==='clear'){out.innerHTML='';return;}
       if(cmd==='resume'){print(C.resume);window.open('/Aman-Nasim-Khan-Resume.pdf','_blank');return;}
       if(C[cmd]){print(C[cmd]);return;}
